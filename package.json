@@ -1,13 +1,13 @@
 {
   "name": "cypress-cli-select",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "description": "A Cypress cli prompt to select and run specs, tests or tags",
   "main": "index.js",
   "bin": {
     "cypress-cli-select": "index.js"
   },
   "devDependencies": {
-    "cypress": "^15.21.1"
+    "cypress": "^16.5.1"
   },
   "keywords": [
     "cypress",
@@ -17,6 +17,14 @@
   ],
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
+  },
+  "overrides": {
+    "@bahmutov/cy-grep": {
+      "minimatch": "^11.0.8"
+    }
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\""
   },
   "author": "Dennis Bergevin",
   "license": "MIT",

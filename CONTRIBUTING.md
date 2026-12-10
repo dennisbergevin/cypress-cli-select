@@ -27,7 +27,9 @@ Thanks for being willing to contribute!
 
 ## Committing and Pushing changes
 
-1. Run `npx cypress-cli-select run` to inspect behavior before you commit your changes
+1. Run the CLI tests via the `npm test` command
+
+2. Run `npx cypress-cli-select run` to inspect behavior before you commit your changes
 
 ## Help needed
 

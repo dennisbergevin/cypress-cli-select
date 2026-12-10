@@ -1,0 +1,23 @@
+name: CLI Tests
+
+on: push
+
+jobs:
+  cli-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22, 24, 26]
+    name: Node ${{ matrix.node-version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      # tests stop at "Running Cypress", so the Cypress binary is not needed
+      - run: npm ci
+        env:
+          CYPRESS_INSTALL_BINARY: 0
+      - run: npm test
